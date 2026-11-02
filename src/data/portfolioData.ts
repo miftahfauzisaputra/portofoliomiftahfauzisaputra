@@ -109,9 +109,9 @@ export const PERSONAL_INFO = {
   },
   stats: [
     { label: 'Pengalaman Industri', value: '3+ Thn' },
-    { label: 'Average ROAS Iklan', value: '4.8x' },
+    { label: 'Conversion Funnel', value: 'Optimized' },
     { label: 'Kampanye Terkelola', value: '50+' },
-    { label: 'Platform Periklanan', value: '5 Meta/TikTok/GAds/Marketplace' }
+    { label: 'Platform Periklanan', value: 'Meta/TikTok/Marketplace' }
   ]
 };
 
@@ -120,13 +120,13 @@ export const SERVICES = [
     id: 'digital-ads',
     number: '01',
     title: 'Digital Advertising & Media Buying',
-    headline: 'Kampanye iklan berkinerja tinggi dengan ROAS optimal dan konversi terukur.',
+    headline: 'Kampanye iklan berkinerja tinggi dengan Conversion Funnel Optimization dan konversi terukur.',
     description: 'Perancangan, eksekusi, dan optimasi iklan digital omnichannel untuk brand interior, retail, dan UMKM berkembang.',
     capabilities: [
       'Meta Ads (Facebook & Instagram)',
       'TikTok Ads & Spark Ads',
-      'Google Search & Performance Max',
-      'Marketplace Ads (Shopee & Tokopedia)',
+      'Lead Generation Strategy',
+      'Audience Retargeting & Lookalike',
       'Pixel Tracking, CAPI & Custom Conversions',
       'A/B Testing Audience & Creative Ads'
     ]
@@ -166,10 +166,10 @@ export const SERVICES = [
     number: '04',
     title: 'Brand Strategy & Analytics',
     headline: 'Keputusan pemasaran berbasis metrik data riil, bukan sekadar intuisi.',
-    description: 'Monitoring menyeluruh terhadap return on ad spend (ROAS), cost per acquisition (CPA), dan pertumbuhan audiens loyal.',
+    description: 'Monitoring menyeluruh terhadap Conversion Funnel Optimization, cost per acquisition (CPA), dan pertumbuhan audiens loyal.',
     capabilities: [
       'Audit Kampanye & Funnel Performance',
-      'Analisis ROAS & Biaya Akuisisi (CPA/CPL)',
+      'Lead Generation Strategy & Analisis CPA',
       'Desain Identitas Visual (Photoshop, Canva)',
       'Copywriting Iklan Hipnotik & Call-to-Action',
       'Laporan Berkala & Rekomendasi Scale-up',
@@ -394,7 +394,7 @@ export const EDUCATION_LIST: Education[] = [
 export const SKILLS_CATEGORIES = [
   {
     category: 'Periklanan Digital (Paid Advertising)',
-    items: ['Meta Ads (Facebook & Instagram)', 'TikTok Ads & Spark Ads', 'Google Ads (Search & PMax)', 'Shopee Ads', 'Tokopedia TopAds', 'Pixel & CAPI Setup', 'A/B Testing Funnel', 'Audience Retargeting']
+    items: ['Meta Ads (Facebook & Instagram)', 'TikTok Ads & Spark Ads', 'Lead Generation Strategy', 'Shopee Ads', 'Tokopedia TopAds', 'Pixel & CAPI Setup', 'A/B Testing Funnel', 'Audience Retargeting']
   },
   {
     category: 'Produksi Kreatif & Software',
@@ -406,6 +406,6 @@ export const SKILLS_CATEGORIES = [
   },
   {
     category: 'Analitika & Metriks Bisnis',
-    items: ['ROAS (Return on Ad Spend)', 'CPA & CPL Optimization', 'Google Analytics 4', 'Conversion Rate (CR)', 'Microsoft Office (Excel/Sheets)', 'Reporting Performance']
+    items: ['Conversion Funnel Optimization', 'CPA & CPL Optimization', 'Audience Retargeting Metrics', 'Conversion Rate (CR)', 'Microsoft Office (Excel/Sheets)', 'Reporting Performance']
   }
 ];

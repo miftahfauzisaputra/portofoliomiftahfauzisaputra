@@ -126,10 +126,11 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-xs text-zinc-400">
               <li>Meta Ads &amp; TikTok Ads Specialization</li>
-              <li>Marketplace Ads (Shopee &amp; Tokopedia)</li>
+              <li>Lead Generation Strategy</li>
+              <li>Audience Retargeting &amp; Market Segmentation</li>
               <li>Pemasaran Furniture &amp; Interior Custom</li>
               <li>Commercial Videography &amp; Sinematografi</li>
-              <li>Conversion Funneling &amp; ROAS Scale-up</li>
+              <li>Conversion Funnel Optimization</li>
             </ul>
           </div>
 

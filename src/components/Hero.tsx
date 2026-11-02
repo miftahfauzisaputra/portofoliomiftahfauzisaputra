@@ -75,11 +75,11 @@ export default function Hero({ onWatchFilm: _ }: HeroProps) {
           {/* Right Column: Editorial Paragraphs and Minimalist Text Nav Links (Identical to screenshot) */}
           <div className="lg:col-span-5 space-y-6 lg:pt-2">
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-              Spesialis digital advertising berpengalaman 3+ tahun di industri interior. Menguasai Meta Ads, Google Ads, TikTok Ads, serta marketplace ads seperti Shopee dan Tokopedia. Menggabungkan videografi, fotografi, dan strategi berbasis data untuk hasil yang terukur.
+              Spesialis digital advertising berpengalaman 3+ tahun di industri interior. Berpengalaman dalam Conversion Funnel Optimization, Lead Generation Strategy, Meta Ads, TikTok Ads, serta Audience Retargeting. Menggabungkan videografi sinematik, fotografi produk, dan analisis data untuk pertumbuhan brand terukur.
             </p>
 
             <p className="text-sm sm:text-base text-zinc-400 leading-relaxed font-normal">
-              Lulusan Politeknik LP3I Tasikmalaya program studi Digital Marketing. Fokus mengelola kampanye lintas platform — Meta, Google, TikTok, Shopee, Tokopedia — dan menggabungkan kreativitas visual dengan strategi berbasis data.
+              Lulusan Politeknik LP3I Tasikmalaya program studi Digital Marketing. Berfokus pada perancangan kampanye periklanan terintegrasi, optimalisasi funnel konversi, serta penggabungan visual kreatif berkualitas tinggi dengan strategi pemasaran yang berorientasi hasil.
             </p>
 
             {/* Navigation links with underline and arrows */}
