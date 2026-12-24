@@ -36,6 +36,7 @@ export default function AmbientBackdrop() {
     if (prefersReduced) return;
     if (typeof window === 'undefined') return;
     if (window.matchMedia('(pointer: coarse)').matches) return;
+    if (window.matchMedia('(max-width: 767px)').matches) return;
 
     let targetX = window.innerWidth * 0.5;
     let targetY = window.innerHeight * 0.25;
@@ -46,6 +47,7 @@ export default function AmbientBackdrop() {
     let lastCardsUpdate = 0;
 
     const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
       targetX = e.clientX;
       targetY = e.clientY;
 
@@ -75,8 +77,8 @@ export default function AmbientBackdrop() {
       });
     };
 
-    const handlePointerDownPulse = (e: PointerEvent) => {
-      if (e.pointerType === 'touch') return;
+    const handleClickPulse = (e: MouseEvent) => {
+      if (e.detail === 0) return;
       pulse = 1;
     };
 
@@ -102,13 +104,13 @@ export default function AmbientBackdrop() {
     };
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    window.addEventListener('pointerdown', handlePointerDownPulse, { passive: true });
+    window.addEventListener('click', handleClickPulse, { passive: true });
     document.addEventListener('mouseleave', handlePointerLeave);
     rafId = window.requestAnimationFrame(tick);
 
     return () => {
       window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('pointerdown', handlePointerDownPulse);
+      window.removeEventListener('click', handleClickPulse);
       document.removeEventListener('mouseleave', handlePointerLeave);
       window.cancelAnimationFrame(rafId);
     };
@@ -122,18 +124,26 @@ export default function AmbientBackdrop() {
     const layer = rippleLayerRef.current;
     if (!layer) return;
 
-    const MAX_ACTIVE_RIPPLES = 8;
+    const TAP_MOVE_THRESHOLD = 8;
     const timeouts = new Set<number>();
 
+    let touchActive = false;
+    let touchMoved = false;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let lastTouchRippleAt = 0;
+
     const spawnRipple = (x: number, y: number) => {
-      if (layer.childElementCount >= MAX_ACTIVE_RIPPLES) {
+      const isMobile = window.innerWidth < 768;
+      const maxActive = isMobile ? 4 : 8;
+
+      if (layer.childElementCount >= maxActive) {
         layer.firstElementChild?.remove();
       }
 
       const anchor = document.createElement('div');
       anchor.className = 'water-ripple-anchor';
-      anchor.style.left = `${x}px`;
-      anchor.style.top = `${y}px`;
+      anchor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
 
       const core = document.createElement('span');
       core.className = 'water-ripple-core';
@@ -141,13 +151,21 @@ export default function AmbientBackdrop() {
       const ringInner = document.createElement('span');
       ringInner.className = 'water-ripple-ring water-ripple-ring--inner';
 
-      const ringMid = document.createElement('span');
-      ringMid.className = 'water-ripple-ring water-ripple-ring--mid';
+      let lastAnimatedEl: HTMLElement = ringInner;
 
-      const ringOuter = document.createElement('span');
-      ringOuter.className = 'water-ripple-ring water-ripple-ring--outer';
+      if (isMobile) {
+        // Lighter single-ring ripple on mobile (<768px) for smooth scrolling & GPU perf
+        anchor.append(core, ringInner);
+      } else {
+        const ringMid = document.createElement('span');
+        ringMid.className = 'water-ripple-ring water-ripple-ring--mid';
 
-      anchor.append(core, ringInner, ringMid, ringOuter);
+        const ringOuter = document.createElement('span');
+        ringOuter.className = 'water-ripple-ring water-ripple-ring--outer';
+
+        anchor.append(core, ringInner, ringMid, ringOuter);
+        lastAnimatedEl = ringOuter;
+      }
 
       let cleaned = false;
       const cleanup = () => {
@@ -159,10 +177,10 @@ export default function AmbientBackdrop() {
       const timeoutId = window.setTimeout(() => {
         timeouts.delete(timeoutId);
         cleanup();
-      }, 1150);
+      }, isMobile ? 900 : 1150);
       timeouts.add(timeoutId);
 
-      ringOuter.addEventListener(
+      lastAnimatedEl.addEventListener(
         'animationend',
         () => {
           window.clearTimeout(timeoutId);
@@ -175,16 +193,77 @@ export default function AmbientBackdrop() {
       layer.appendChild(anchor);
     };
 
-    const handlePointerDown = (e: PointerEvent) => {
-      // Ignore secondary/right mouse clicks
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const handleTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) {
+        touchActive = false;
+        touchMoved = true;
+        return;
+      }
+      const touch = e.touches[0];
+      touchActive = true;
+      touchMoved = false;
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (!touchActive || touchMoved) return;
+      if (e.touches.length !== 1) {
+        touchMoved = true;
+        return;
+      }
+      const touch = e.touches[0];
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+      if (dx * dx + dy * dy > TAP_MOVE_THRESHOLD * TAP_MOVE_THRESHOLD) {
+        touchMoved = true;
+      }
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (!touchActive || touchMoved || e.changedTouches.length !== 1) {
+        touchActive = false;
+        return;
+      }
+      const touch = e.changedTouches[0];
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+      touchActive = false;
+
+      if (dx * dx + dy * dy > TAP_MOVE_THRESHOLD * TAP_MOVE_THRESHOLD) {
+        return;
+      }
+
+      lastTouchRippleAt = performance.now();
+      spawnRipple(touch.clientX, touch.clientY);
+    };
+
+    const handleTouchCancel = () => {
+      touchActive = false;
+      touchMoved = true;
+    };
+
+    const handleClick = (e: MouseEvent) => {
+      // Skip synthetic click fired right after a valid touch tap
+      if (performance.now() - lastTouchRippleAt < 500) return;
+      // Ignore keyboard-triggered clicks with no pointer coordinates
+      if (e.detail === 0 && e.clientX === 0 && e.clientY === 0) return;
+      if (e.button !== 0) return;
       spawnRipple(e.clientX, e.clientY);
     };
 
-    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    window.addEventListener('touchend', handleTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', handleTouchCancel, { passive: true });
+    window.addEventListener('click', handleClick, { passive: true });
 
     return () => {
-      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('touchend', handleTouchEnd);
+      window.removeEventListener('touchcancel', handleTouchCancel);
+      window.removeEventListener('click', handleClick);
       timeouts.forEach((id) => window.clearTimeout(id));
       timeouts.clear();
       layer.innerHTML = '';
@@ -291,7 +370,7 @@ export default function AmbientBackdrop() {
       {/* Dedicated non-blocking overlay for global click & touch water ripples */}
       <div
         ref={rippleLayerRef}
-        className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden"
+        className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden contain-layout"
         aria-hidden="true"
       />
     </>

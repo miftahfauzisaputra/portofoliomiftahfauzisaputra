@@ -320,9 +320,12 @@
 
 .water-ripple-anchor {
   position: fixed;
+  left: 0;
+  top: 0;
   width: 0;
   height: 0;
   pointer-events: none;
+  contain: layout style;
 }
 
 .water-ripple-core,
