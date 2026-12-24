@@ -1,21 +1,29 @@
-import { useState, useEffect } from 'react';
-import { ArrowUp, ArrowUpRight, MessageCircle, Mail } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { downloadCvFile } from '../utils/downloadCv';
+import { MaskedHeading, Magnetic } from './Reveal';
 
 export default function Footer() {
   const [timeStr, setTimeStr] = useState('');
+  const footerRef = useRef<HTMLElement>(null);
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: footerRef,
+    offset: ['start end', 'end end'],
+  });
+  const glowY = useTransform(scrollYProgress, [0, 1], ['28%', '0%']);
 
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
-      // Format to WIB (UTC+7)
       const options: Intl.DateTimeFormatOptions = {
         timeZone: 'Asia/Jakarta',
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
-        hour12: false
+        hour12: false,
       };
       setTimeStr(now.toLocaleTimeString('id-ID', options) + ' WIB');
     };
@@ -30,77 +38,106 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-zinc-900 bg-black pt-20 pb-12 text-zinc-400">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Massive Call to Action */}
-        <div className="pb-16 border-b border-zinc-900 flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-3 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-red-600" />
-              <span>Mulai Langkah Baru</span>
-            </p>
-            <h2 className="font-['Space_Grotesk'] text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.05]">
-              READY TO SCALE <br />
-              <span className="text-zinc-500 hover:text-red-500 transition-colors cursor-pointer">
-                YOUR BRAND?
-              </span>
+    <footer
+      ref={footerRef}
+      className="relative overflow-hidden bg-[#0A0A0A] border-t border-white/[0.08] pt-16 md:pt-24 pb-10 md:pb-12 text-[#A1A1AA]"
+    >
+      {/* Subtle monochrome ambient radial depth */}
+      <motion.div
+        style={prefersReduced ? undefined : { y: glowY }}
+        className="pointer-events-none absolute inset-x-0 -top-24 h-72 md:h-96 opacity-45 md:opacity-100"
+        aria-hidden="true"
+      >
+        <div
+          className="w-full h-full"
+          style={{
+            background:
+              'radial-gradient(ellipse 60% 60% at 50% 45%, rgba(255,255,255,0.055) 0%, transparent 70%)',
+          }}
+        />
+      </motion.div>
+
+      {/* Subtle shooting streaks (desktop/tablet only) */}
+      {!prefersReduced && (
+        <div className="hidden md:block pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <span
+            className="animate-streak absolute top-[14%] left-[12%] w-24 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"
+            style={{ animationDelay: '0s' }}
+          />
+          <span
+            className="animate-streak absolute top-[22%] left-[58%] w-20 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent"
+            style={{ animationDelay: '3.4s' }}
+          />
+          <span
+            className="animate-streak absolute top-[8%] left-[74%] w-16 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
+            style={{ animationDelay: '6.8s' }}
+          />
+        </div>
+      )}
+
+      <div className="relative max-w-7xl mx-auto px-5 md:px-8 lg:px-12">
+        {/* Futuristic Monochrome CTA */}
+        <div className="pb-12 md:pb-20 border-b border-white/[0.08] flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-10">
+          <MaskedHeading>
+            <h2 className="font-display font-normal uppercase text-[22px] md:text-[clamp(2rem,4.5vw,4rem)] tracking-[0.04em] md:tracking-[0.05em] leading-[1.16] md:leading-[1.08] text-white">
+              Let&apos;s connect{' '}
+              <span className="text-[#A1A1AA]">&amp; discuss</span>.
             </h2>
-          </div>
+          </MaskedHeading>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-            <a
-              href={PERSONAL_INFO.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-red-600 text-white hover:bg-red-700 font-bold text-xs uppercase tracking-wider px-6 py-4 rounded transition-colors shadow-lg shadow-red-950/40"
-            >
-              <MessageCircle className="w-4 h-4 text-white" />
-              <span>WhatsApp Sekarang</span>
-              <ArrowUpRight className="w-4 h-4 text-white" />
-            </a>
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 md:gap-4 shrink-0">
+            <Magnetic strength={0.22} className="w-full sm:w-auto">
+              <a
+                href={PERSONAL_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-[#E4E4E7] text-[#0A0A0A] font-medium text-[10px] md:text-xs uppercase tracking-[0.08em] px-6 py-3 md:py-3.5 rounded-lg transition-colors duration-200 whitespace-nowrap"
+              >
+                <span>Hubungi Saya</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </Magnetic>
 
-            <a
-              href={`mailto:${PERSONAL_INFO.email}`}
-              className="inline-flex items-center justify-center gap-2 bg-zinc-900 border border-zinc-800 text-white font-semibold text-xs uppercase tracking-wider px-6 py-4 rounded hover:bg-zinc-800 hover:border-red-600/50 transition-colors"
-            >
-              <Mail className="w-4 h-4 text-red-500" />
-              <span>Kirim Email</span>
-            </a>
+            <Magnetic strength={0.2} className="w-full sm:w-auto">
+              <a
+                href={`mailto:${PERSONAL_INFO.email}`}
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/20 hover:bg-white hover:text-[#0A0A0A] text-white font-medium text-[10px] md:text-xs uppercase tracking-[0.08em] px-6 py-3 md:py-3.5 rounded-lg transition-colors duration-200 whitespace-nowrap"
+              >
+                <span>Kirim Email</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </Magnetic>
           </div>
         </div>
 
-        {/* Links & Brand Matrix */}
-        <div className="py-12 grid grid-cols-1 md:grid-cols-12 gap-10 border-b border-zinc-900">
-          
-          <div className="md:col-span-4 space-y-3">
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-['Space_Grotesk'] text-2xl font-bold tracking-tighter text-white">
-                MIFTAH
-              </span>
-              <span className="w-2 h-2 rounded-full bg-red-600" />
-            </div>
-            <p className="text-xs text-zinc-400 max-w-sm leading-relaxed font-normal">
-              Portofolio profesional Miftah Fauzi Saputra — Digital Advertising, Media Buying &amp; Creative Videography.
+        {/* 4-Column Monochrome Footer Grid */}
+        <div className="py-10 md:py-16 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 border-b border-white/[0.08]">
+          <div className="md:col-span-4 space-y-4">
+            <a
+              href="#beranda"
+              className="font-display text-xl font-medium uppercase tracking-[0.08em] text-white inline-block"
+            >
+              Miftah.
+            </a>
+            <p className="text-[10px] md:text-sm text-[#A1A1AA] max-w-xs leading-relaxed">
+              Portofolio pribadi Miftah Fauzi Saputra — Digital Marketing, Digital Advertising &amp; Creative Production.
             </p>
-            <div className="pt-2 flex items-center gap-2 text-xs text-zinc-400 font-mono">
-              <span className="w-2 h-2 rounded-full bg-red-600 animate-ping" />
-              <span>JAKARTA / GARUT, ID:</span>
-              <span className="text-white font-bold">{timeStr || '12:00:00 WIB'}</span>
-            </div>
+            <p className="pt-2 text-[10px] md:text-xs font-mono text-[#71717A] tabular-nums">
+              Jakarta / Garut, ID · <span className="text-[#D4D4D8]">{timeStr || '12:00:00 WIB'}</span>
+            </p>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-white">
+          <div className="md:col-span-3 space-y-4">
+            <h4 className="font-display text-[11px] font-medium uppercase tracking-[0.14em] text-[#71717A]">
               Navigasi Halaman
             </h4>
-            <ul className="space-y-2 text-xs">
-              <li><a href="#portofolio" className="hover:text-red-500 transition-colors">Portofolio &amp; Karya</a></li>
-              <li><a href="#tentang" className="hover:text-red-500 transition-colors">Tentang Profil</a></li>
-              <li><a href="#layanan" className="hover:text-red-500 transition-colors">Layanan &amp; Kompetensi</a></li>
-              <li><a href="#resume" className="hover:text-red-500 transition-colors">Pengalaman &amp; Edukasi</a></li>
-              <li><a href="#sertifikat" className="hover:text-red-500 transition-colors">Sertifikasi BNSP</a></li>
-              <li><a href="#kontak" className="hover:text-red-500 transition-colors">Kontak Langsung</a></li>
+            <ul className="space-y-2 text-[10px]">
+              <li><a href="#portofolio" className="hover:text-white transition-colors">Portofolio &amp; Karya</a></li>
+              <li><a href="#tentang" className="hover:text-white transition-colors">Tentang Profil</a></li>
+              <li><a href="#layanan" className="hover:text-white transition-colors">Fokus &amp; Kapabilitas</a></li>
+              <li><a href="#resume" className="hover:text-white transition-colors">Pengalaman &amp; Edukasi</a></li>
+              <li><a href="#sertifikat" className="hover:text-white transition-colors">Sertifikasi BNSP</a></li>
+              <li><a href="#kontak" className="hover:text-white transition-colors">Kontak Langsung</a></li>
               <li>
                 <a
                   href={PERSONAL_INFO.cvUrl}
@@ -111,21 +148,21 @@ export default function Footer() {
                   }}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-red-400 transition-colors inline-flex items-center gap-1 text-red-500 font-medium cursor-pointer"
+                  className="group text-white hover:text-[#D4D4D8] transition-colors inline-flex items-center gap-1.5 font-medium cursor-pointer"
                 >
                   <span>Unduh CV Resmi (PDF)</span>
-                  <ArrowUpRight className="w-3 h-3" />
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               </li>
             </ul>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-white">
+          <div className="md:col-span-3 space-y-4">
+            <h4 className="font-display text-[11px] font-medium uppercase tracking-[0.14em] text-[#71717A]">
               Spesialisasi &amp; Industri
             </h4>
-            <ul className="space-y-2 text-xs text-zinc-400">
-              <li>Meta Ads &amp; TikTok Ads Specialization</li>
+            <ul className="space-y-2 text-[10px] text-[#A1A1AA]">
+              <li>Meta Ads &amp; TikTok Ads</li>
               <li>Lead Generation Strategy</li>
               <li>Audience Retargeting &amp; Market Segmentation</li>
               <li>Pemasaran Furniture &amp; Interior Custom</li>
@@ -134,74 +171,43 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-2 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-white">
+          <div className="md:col-span-2 space-y-4">
+            <h4 className="font-display text-[11px] font-medium uppercase tracking-[0.14em] text-[#71717A]">
               Sosial Media
             </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <a
-                  href={PERSONAL_INFO.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-red-500 transition-colors flex items-center gap-1 text-zinc-400"
-                >
-                  <span>LinkedIn</span>
-                  <ArrowUpRight className="w-3 h-3 text-zinc-500" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={PERSONAL_INFO.socials.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-red-500 transition-colors flex items-center gap-1 text-zinc-400"
-                >
-                  <span>Instagram</span>
-                  <ArrowUpRight className="w-3 h-3 text-zinc-500" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={PERSONAL_INFO.socials.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-red-500 transition-colors flex items-center gap-1 text-zinc-400"
-                >
-                  <span>Facebook</span>
-                  <ArrowUpRight className="w-3 h-3 text-zinc-500" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={PERSONAL_INFO.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-red-500 transition-colors flex items-center gap-1 text-zinc-400"
-                >
-                  <span>WhatsApp</span>
-                  <ArrowUpRight className="w-3 h-3 text-zinc-500" />
-                </a>
-              </li>
+            <ul className="space-y-2 text-[10px]">
+              {[
+                { label: 'LinkedIn', href: PERSONAL_INFO.socials.linkedin },
+                { label: 'Instagram', href: PERSONAL_INFO.socials.instagram },
+                { label: 'Facebook', href: PERSONAL_INFO.socials.facebook },
+                { label: 'WhatsApp', href: PERSONAL_INFO.whatsappUrl },
+              ].map((social) => (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1.5 text-[#A1A1AA] hover:text-white transition-colors"
+                  >
+                    <span>{social.label}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#71717A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
-
         </div>
 
-        {/* Bottom Bar with Back to Top */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-          <p>
-            &copy; {new Date().getFullYear()} Miftah Fauzi Saputra. All rights reserved.
-          </p>
+        {/* Bottom Copyright & Back to Top */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] md:text-xs text-[#71717A]">
+          <p>&copy; {new Date().getFullYear()} Miftah Fauzi Saputra. All rights reserved.</p>
 
           <button
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 hover:text-white transition-colors group cursor-pointer"
+            className="group inline-flex items-center gap-2.5 text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
           >
             <span>Kembali ke Atas</span>
-            <div className="p-1.5 rounded-full bg-zinc-900 border border-zinc-800 group-hover:border-red-500 group-hover:bg-red-600 group-hover:text-white transition-colors">
-              <ArrowUp className="w-3 h-3" />
-            </div>
+            <ArrowUp className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:text-white" />
           </button>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Send, MessageCircle, Check, Copy, ArrowUpRight } from 'lucide-react';
+import { Send, Check, Copy, ArrowUpRight, MessageCircle, Mail, Phone, MapPin } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { Reveal, MaskedHeading, Magnetic } from './Reveal';
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -16,8 +17,6 @@ export default function ContactSection() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.firstName || !formData.email || !formData.message) return;
-
-    // Simulate sending and trigger WhatsApp option as fallback
     setIsSubmitted(true);
   };
 
@@ -28,262 +27,292 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="kontak" className="py-24 relative border-t border-zinc-900 bg-black">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-3">
-              <span className="w-2 h-2 rounded-full bg-red-600" />
-              <span>Mari Berkolaborasi</span>
+    <section
+      id="kontak"
+      className="py-16 md:py-32 bg-[#0A0A0A]/75 text-white border-t border-white/[0.08]"
+    >
+      <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 lg:gap-16 items-start">
+          {/* Left Column: Heading + Stacked Contact Cards */}
+          <div className="lg:col-span-5 space-y-5 md:space-y-6">
+            <div>
+              <MaskedHeading>
+                <h2 className="font-display font-normal uppercase text-[22px] md:text-[clamp(1.85rem,3.4vw,2.85rem)] tracking-[0.04em] md:tracking-[0.06em] leading-[1.18] md:leading-[1.15] text-white">
+                  Hubungi Saya
+                </h2>
+              </MaskedHeading>
+              <Reveal delay={0.08}>
+                <p className="text-[10px] md:text-sm text-[#A1A1AA] mt-3 md:mt-4 leading-relaxed max-w-sm">
+                  Terbuka untuk diskusi profesional, peluang karier, atau bertukar pikiran seputar digital marketing dan produksi kreatif.
+                </p>
+              </Reveal>
             </div>
-            <h2 className="font-['Space_Grotesk'] text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
-              LET&#39;S CONQUER <br />
-              <span className="text-zinc-500 font-light">YOUR CAMPAIGNS.</span>
-            </h2>
+
+            <Reveal delay={0.08} className="space-y-3 md:space-y-4">
+              {/* WhatsApp Card */}
+              <div className="mono-card p-4 md:p-6 space-y-3">
+                <div className="flex items-center justify-between gap-4">
+                  <p className="font-display text-[10px] md:text-[11px] font-medium uppercase tracking-[0.12em] text-[#A1A1AA]">
+                    WhatsApp · Respon Cepat
+                  </p>
+                  <div className="w-9 h-9 rounded-full border border-white/[0.12] bg-white/[0.03] flex items-center justify-center text-white shrink-0">
+                    <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+                  </div>
+                </div>
+                <p className="text-[10px] md:text-sm text-[#A1A1AA] leading-relaxed">
+                  Silakan hubungi saya melalui WhatsApp untuk berdiskusi mengenai pengalaman, portofolio, atau peluang kerja sama profesional.
+                </p>
+                <Magnetic strength={0.18} className="w-full">
+                  <a
+                    href={PERSONAL_INFO.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center justify-center gap-2 w-full bg-white hover:bg-[#E4E4E7] text-[#0A0A0A] text-[10px] md:text-[11px] font-medium uppercase tracking-[0.08em] py-3 rounded-lg transition-colors duration-200 mt-1"
+                  >
+                    <span>Buka WhatsApp ({PERSONAL_INFO.phoneDisplay})</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </Magnetic>
+              </div>
+
+              {/* Email Card */}
+              <div className="mono-card p-4 md:p-5 flex items-start justify-between gap-3 md:gap-4">
+                <div className="flex items-start gap-4 min-w-0">
+                  <div className="w-10 h-10 rounded-full border border-white/[0.12] bg-white/[0.03] flex items-center justify-center text-white shrink-0 mt-0.5">
+                    <Mail className="w-4 h-4" strokeWidth={1.5} />
+                  </div>
+                  <div className="space-y-0.5 min-w-0">
+                    <p className="font-display text-[10px] md:text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
+                      Email Resmi
+                    </p>
+                    <a
+                      href={`mailto:${PERSONAL_INFO.email}`}
+                      className="block text-[10px] md:text-sm font-medium text-white hover:text-[#D4D4D8] transition-colors break-all leading-relaxed"
+                    >
+                      {PERSONAL_INFO.email}
+                    </a>
+                    <p className="text-[10px] md:text-xs text-[#71717A] leading-relaxed">
+                      Terbuka untuk diskusi &amp; peluang karier
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}
+                  className="p-2 text-[#71717A] hover:text-white border border-white/[0.08] hover:border-white/25 rounded-lg transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
+                  title="Salin Email"
+                  aria-label="Salin alamat email"
+                >
+                  {copiedType === 'email' ? (
+                    <Check className="w-4 h-4 text-white" />
+                  ) : (
+                    <Copy className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+
+              {/* Phone Card */}
+              <div className="mono-card p-4 md:p-5 flex items-start justify-between gap-3 md:gap-4">
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-full border border-white/[0.12] bg-white/[0.03] flex items-center justify-center text-white shrink-0 mt-0.5">
+                    <Phone className="w-4 h-4" strokeWidth={1.5} />
+                  </div>
+                  <div className="space-y-0.5">
+                    <p className="font-display text-[10px] md:text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
+                      Telepon / Kontak
+                    </p>
+                    <a
+                      href={`tel:${PERSONAL_INFO.phone}`}
+                      className="block text-[10px] md:text-sm font-medium text-white hover:text-[#D4D4D8] transition-colors font-mono tabular-nums leading-relaxed"
+                    >
+                      {PERSONAL_INFO.phoneDisplay}
+                    </a>
+                    <p className="text-[10px] md:text-xs text-[#71717A] leading-relaxed">
+                      Senin - Sabtu (08:00 - 18:00 WIB)
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => handleCopy(PERSONAL_INFO.phone, 'phone')}
+                  className="p-2 text-[#71717A] hover:text-white border border-white/[0.08] hover:border-white/25 rounded-lg transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
+                  title="Salin Nomor"
+                  aria-label="Salin nomor telepon"
+                >
+                  {copiedType === 'phone' ? (
+                    <Check className="w-4 h-4 text-white" />
+                  ) : (
+                    <Copy className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+
+              {/* Address Card */}
+              <div className="mono-card p-4 md:p-5 flex items-start gap-3 md:gap-4">
+                <div className="w-10 h-10 rounded-full border border-white/[0.12] bg-white/[0.03] flex items-center justify-center text-white shrink-0 mt-0.5">
+                  <MapPin className="w-4 h-4" strokeWidth={1.5} />
+                </div>
+                <div className="space-y-1">
+                  <p className="font-display text-[10px] md:text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
+                    Alamat Domisili
+                  </p>
+                  <p className="text-[10px] md:text-sm text-[#D4D4D8] leading-relaxed">
+                    {PERSONAL_INFO.address}
+                  </p>
+                  <p className="text-[10px] md:text-xs text-[#71717A] leading-relaxed">
+                    Jawa Barat, Indonesia · Fleksibel Remote &amp; On-Site Jabodetabek / Priangan Timur
+                  </p>
+                </div>
+              </div>
+            </Reveal>
           </div>
-          <p className="text-sm text-zinc-400 max-w-md font-normal leading-relaxed">
-            Siap mengakselerasi brand interior, e-commerce, atau bisnis Anda melalui strategi periklanan terarah dan visual memikat.
-          </p>
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Left Column: Contact Cards & Info */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            {/* WhatsApp Highlight Box */}
-            <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 relative overflow-hidden">
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-10 h-10 rounded-xl bg-red-950/30 border border-red-900/40 text-red-500 flex items-center justify-center font-bold">
-                  <MessageCircle className="w-5 h-5 text-red-500" />
-                </div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-red-400 px-2.5 py-0.5 rounded bg-red-950/30 border border-red-900/40">
-                  Respon Cepat
-                </span>
-              </div>
-
-              <h3 className="font-['Space_Grotesk'] text-lg font-bold text-white mb-1">
-                Chat Langsung via WhatsApp
-              </h3>
-              <p className="text-xs text-zinc-400 mb-4 leading-relaxed font-normal">
-                Konsultasikan kebutuhan kampanye digital marketing, setup iklan, atau kolaborasi visual interior sekarang.
-              </p>
-
-              <a
-                href={PERSONAL_INFO.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 w-full bg-red-600 text-white hover:bg-red-700 font-bold text-xs uppercase tracking-wider py-3 rounded transition-colors shadow-lg shadow-red-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
-              >
-                <span>Buka WhatsApp (+6285523831120)</span>
-                <ArrowUpRight className="w-4 h-4 text-white" />
-              </a>
-            </div>
-
-            {/* Email Card */}
-            <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 flex items-start justify-between gap-4">
-              <div className="flex items-start gap-4">
-                <div className="p-2.5 rounded-xl bg-zinc-900 text-red-500 border border-zinc-800 shrink-0 mt-0.5">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Email Resmi</p>
-                  <a
-                    href={`mailto:${PERSONAL_INFO.email}`}
-                    className="text-sm sm:text-base font-bold text-white hover:text-red-400 transition-colors break-all"
-                  >
-                    {PERSONAL_INFO.email}
-                  </a>
-                  <p className="text-[11px] text-zinc-400 mt-0.5">Terbuka untuk penawaran proyek &amp; agensi</p>
-                </div>
-              </div>
-              <button
-                onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}
-                className="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors shrink-0 border border-zinc-800"
-                title="Salin Email"
-              >
-                {copiedType === 'email' ? <Check className="w-4 h-4 text-red-500" /> : <Copy className="w-4 h-4" />}
-              </button>
-            </div>
-
-            {/* Phone Card */}
-            <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 flex items-start justify-between gap-4">
-              <div className="flex items-start gap-4">
-                <div className="p-2.5 rounded-xl bg-zinc-900 text-red-500 border border-zinc-800 shrink-0 mt-0.5">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Telepon / Kontak</p>
-                  <a
-                    href={`tel:${PERSONAL_INFO.phone}`}
-                    className="text-sm sm:text-base font-bold text-white hover:text-red-400 transition-colors"
-                  >
-                    {PERSONAL_INFO.phoneDisplay}
-                  </a>
-                  <p className="text-[11px] text-zinc-400 mt-0.5">Senin - Sabtu (08:00 - 18:00 WIB)</p>
-                </div>
-              </div>
-              <button
-                onClick={() => handleCopy(PERSONAL_INFO.phone, 'phone')}
-                className="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors shrink-0 border border-zinc-800"
-                title="Salin Nomor"
-              >
-                {copiedType === 'phone' ? <Check className="w-4 h-4 text-red-500" /> : <Copy className="w-4 h-4" />}
-              </button>
-            </div>
-
-            {/* Address Card */}
-            <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 flex items-start gap-4">
-              <div className="p-2.5 rounded-xl bg-zinc-900 text-red-500 border border-zinc-800 shrink-0 mt-0.5">
-                <MapPin className="w-5 h-5" />
-              </div>
+          {/* Right Column: Monochrome Dark Form Card */}
+          <Reveal delay={0.12} className="lg:col-span-7">
+            <div className="mono-card p-5 md:p-10 space-y-5 md:space-y-8">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Alamat Domisili</p>
-                <p className="text-sm font-medium text-white mt-1 leading-relaxed">
-                  {PERSONAL_INFO.address}
-                </p>
-                <p className="text-[11px] text-zinc-400 mt-1">
-                  Jawa Barat, Indonesia · Fleksibel Remote &amp; On-Site Jabodetabek / Priangan Timur
+                <h3 className="font-display font-normal uppercase text-[15px] md:text-2xl tracking-[0.04em] md:tracking-[0.05em] text-white">
+                  Kirim Pesan Langsung
+                </h3>
+                <p className="text-[10px] md:text-sm text-[#A1A1AA] mt-2 leading-relaxed max-w-lg">
+                  Gunakan formulir di bawah ini untuk mengirim pesan atau berdiskusi mengenai peluang kerja dan portofolio saya.
                 </p>
               </div>
-            </div>
-
-          </div>
-
-          {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7">
-            <div className="p-8 sm:p-10 rounded-2xl bg-zinc-950 border border-zinc-800 relative">
-              <h3 className="font-['Space_Grotesk'] text-2xl font-bold text-white mb-2">
-                Kirim Pesan Langsung
-              </h3>
-              <p className="text-xs sm:text-sm text-zinc-400 mb-8 font-normal leading-relaxed">
-                Isi formulir di bawah ini untuk mendiskusikan anggaran iklan, audit campaign, atau konsultasi kebutuhan marketing Anda.
-              </p>
 
               {isSubmitted ? (
-                <div className="p-8 rounded-xl bg-black border border-zinc-800 text-center space-y-4">
-                  <div className="w-12 h-12 rounded-full bg-red-600 text-white mx-auto flex items-center justify-center font-bold shadow-lg shadow-red-950/50">
-                    <Check className="w-6 h-6 text-white" />
+                <div className="py-10 border-t border-white/[0.08] space-y-5">
+                  <div className="inline-flex items-center gap-2 text-white text-[10px] md:text-xs font-medium uppercase tracking-[0.12em]">
+                    <Check className="w-4 h-4" />
+                    <span>Pesan Tercatat</span>
                   </div>
-                  <h4 className="font-['Space_Grotesk'] text-xl font-bold text-white">
-                    Terima Kasih atas Pesan Anda!
+                  <h4 className="font-display font-normal uppercase text-xl tracking-[0.04em] text-white">
+                    Terima Kasih atas Pesan Anda
                   </h4>
-                  <p className="text-sm text-zinc-300 max-w-md mx-auto font-normal">
-                    Pesan Anda dari <span className="text-white font-semibold">{formData.firstName}</span> telah tercatat. Miftah Fauzi Saputra akan segera menghubungi Anda kembali via email atau WhatsApp.
+                  <p className="text-[10px] md:text-sm text-[#A1A1AA] max-w-md leading-relaxed">
+                    Pesan Anda dari <span className="text-white font-medium">{formData.firstName}</span> telah tercatat. Miftah Fauzi Saputra akan segera menghubungi Anda kembali via email atau WhatsApp.
                   </p>
-                  <div className="pt-4 flex flex-wrap justify-center gap-3">
+                  <div className="pt-3 flex flex-wrap items-center gap-3">
                     <a
-                      href={`https://wa.me/6285523831120?text=Halo%20Miftah,%20saya%20${encodeURIComponent(formData.firstName)}.%20Saya%20tertarik%20dengan%20layanan%20${encodeURIComponent(formData.service)}:%20${encodeURIComponent(formData.message)}`}
+                      href={`https://wa.me/6285523831120?text=Halo%20Miftah,%20saya%20${encodeURIComponent(formData.firstName)}.%20Saya%20ingin%20berdiskusi%20mengenai%20topik%20${encodeURIComponent(formData.service)}:%20${encodeURIComponent(formData.message)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-red-600 text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded hover:bg-red-700 transition-colors shadow-lg shadow-red-950/40"
+                      className="inline-flex items-center gap-2 bg-white hover:bg-[#E4E4E7] text-[#0A0A0A] font-medium text-[10px] md:text-[11px] uppercase tracking-[0.08em] px-5 py-3 rounded-lg transition-colors"
                     >
-                      <MessageCircle className="w-4 h-4 text-white" />
+                      <MessageCircle className="w-4 h-4" />
                       <span>Lanjutkan ke WhatsApp</span>
                     </a>
                     <button
                       onClick={() => {
                         setIsSubmitted(false);
-                        setFormData({ firstName: '', lastName: '', email: '', service: 'Meta & TikTok Ads', message: '' });
+                        setFormData({
+                          firstName: '',
+                          lastName: '',
+                          email: '',
+                          service: 'Meta & TikTok Ads',
+                          message: '',
+                        });
                       }}
-                      className="px-4 py-2.5 rounded bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-zinc-300 hover:text-white uppercase tracking-wider border border-zinc-800 transition-colors"
+                      className="px-5 py-3 border border-white/20 hover:bg-white hover:text-[#0A0A0A] text-[10px] md:text-[11px] font-medium uppercase tracking-[0.08em] text-white rounded-lg transition-colors cursor-pointer"
                     >
                       Kirim Pesan Lain
                     </button>
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6 border-t border-white/[0.08] pt-5 md:pt-7">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                     <div>
-                      <label className="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-2">
+                      <label htmlFor="contact-first-name" className="block text-[10px] md:text-[11px] uppercase tracking-[0.1em] text-[#A1A1AA] mb-2">
                         Nama Depan *
                       </label>
                       <input
+                        id="contact-first-name"
                         type="text"
                         required
                         value={formData.firstName}
                         onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
                         placeholder="Miftah"
-                        className="w-full px-4 py-3 rounded-lg bg-black border border-zinc-800 text-white placeholder-zinc-600 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm transition-colors"
+                        className="w-full px-4 py-3 rounded-lg bg-[#0A0A0A] border border-white/[0.1] text-white placeholder-[#52525B] placeholder:text-[10px] md:placeholder:text-sm focus:outline-none focus:border-white/40 text-[10px] md:text-sm transition-colors"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-2">
+                      <label htmlFor="contact-last-name" className="block text-[10px] md:text-[11px] uppercase tracking-[0.1em] text-[#A1A1AA] mb-2">
                         Nama Belakang
                       </label>
                       <input
+                        id="contact-last-name"
                         type="text"
                         value={formData.lastName}
                         onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                         placeholder="Saputra"
-                        className="w-full px-4 py-3 rounded-lg bg-black border border-zinc-800 text-white placeholder-zinc-600 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm transition-colors"
+                        className="w-full px-4 py-3 rounded-lg bg-[#0A0A0A] border border-white/[0.1] text-white placeholder-[#52525B] placeholder:text-[10px] md:placeholder:text-sm focus:outline-none focus:border-white/40 text-[10px] md:text-sm transition-colors"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                     <div>
-                      <label className="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-2">
+                      <label htmlFor="contact-email" className="block text-[10px] md:text-[11px] uppercase tracking-[0.1em] text-[#A1A1AA] mb-2">
                         Alamat Email *
                       </label>
                       <input
+                        id="contact-email"
                         type="email"
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="nama@perusahaan.com"
-                        className="w-full px-4 py-3 rounded-lg bg-black border border-zinc-800 text-white placeholder-zinc-600 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm transition-colors"
+                        className="w-full px-4 py-3 rounded-lg bg-[#0A0A0A] border border-white/[0.1] text-white placeholder-[#52525B] placeholder:text-[10px] md:placeholder:text-sm focus:outline-none focus:border-white/40 text-[10px] md:text-sm transition-colors"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-2">
-                        Layanan yang Dibutuhkan
+                      <label htmlFor="contact-service" className="block text-[10px] md:text-[11px] uppercase tracking-[0.1em] text-[#A1A1AA] mb-2">
+                        Topik Diskusi
                       </label>
                       <select
+                        id="contact-service"
                         value={formData.service}
                         onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg bg-black border border-zinc-800 text-white focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm transition-colors"
+                        className="w-full px-4 py-3 rounded-lg bg-[#0A0A0A] border border-white/[0.1] text-white focus:outline-none focus:border-white/40 text-[10px] md:text-sm transition-colors"
                       >
                         <option value="Meta & TikTok Ads">Meta Ads &amp; TikTok Ads</option>
-                        <option value="Marketplace Shopee & Tokopedia">Shopee &amp; Tokopedia Ads</option>
                         <option value="Pemasaran Industri Interior">Pemasaran Industri Interior</option>
+                        <option value="Media Sosial Organik & Konten">Media Sosial Organik &amp; Konten</option>
                         <option value="Produksi Film & Videografi">Produksi Film &amp; Videografi</option>
-                        <option value="Konsultasi Strategi Digital">Konsultasi Strategi Digital</option>
+                        <option value="Peluang Karier / Diskusi Umum">Peluang Karier / Diskusi Umum</option>
                       </select>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-2">
-                      Pesan atau Keterangan Proyek *
+                    <label htmlFor="contact-message" className="block text-[10px] md:text-[11px] uppercase tracking-[0.1em] text-[#A1A1AA] mb-2">
+                      Pesan *
                     </label>
                     <textarea
+                      id="contact-message"
                       required
                       rows={4}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Jelaskan kebutuhan bisnis Anda, target audiens, estimasi anggaran iklan, atau timeline peluncuran..."
-                      className="w-full px-4 py-3 rounded-lg bg-black border border-zinc-800 text-white placeholder-zinc-600 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm resize-none transition-colors"
+                      placeholder="Tulis pesan, pertanyaan, atau topik yang ingin Anda diskusikan..."
+                      className="w-full px-4 py-3 rounded-lg bg-[#0A0A0A] border border-white/[0.1] text-white placeholder-[#52525B] placeholder:text-[10px] md:placeholder:text-sm focus:outline-none focus:border-white/40 text-[10px] md:text-sm resize-none transition-colors leading-relaxed"
                     />
                   </div>
 
-                  <button
-                    type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2.5 bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase tracking-wider py-4 rounded transition-colors shadow-lg shadow-red-950/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 cursor-pointer"
-                  >
-                    <Send className="w-4 h-4 text-white" />
-                    <span>Kirim Pesan Sekarang</span>
-                  </button>
+                  <div className="pt-1">
+                    <Magnetic strength={0.2} className="w-full sm:w-auto">
+                      <button
+                        type="submit"
+                        className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-[#E4E4E7] text-[#0A0A0A] font-medium text-[10px] md:text-xs uppercase tracking-[0.08em] px-8 py-3.5 rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 cursor-pointer"
+                      >
+                        <Send className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <span>Kirim Pesan</span>
+                      </button>
+                    </Magnetic>
+                  </div>
                 </form>
               )}
             </div>
-          </div>
-
+          </Reveal>
         </div>
-
       </div>
     </section>
   );

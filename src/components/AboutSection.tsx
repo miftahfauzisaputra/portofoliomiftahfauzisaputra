@@ -1,106 +1,143 @@
-import {
-  CheckCircle2,
-  Award,
-  Briefcase,
-  GraduationCap,
-  Video,
-  Layers,
-  Download,
-  MessageCircle,
-  MapPin,
-  TrendingUp,
-  ShieldCheck,
-} from 'lucide-react';
+import { Download, ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO, SKILLS_CATEGORIES } from '../data/portfolioData';
 import { downloadCvFile } from '../utils/downloadCv';
+import {
+  Reveal,
+  StaggerList,
+  StaggerItem,
+  MaskedHeading,
+  Magnetic,
+  TiltCard3D,
+  ScrollFlatten3D,
+} from './Reveal';
+
+const PILLARS = [
+  {
+    index: '01',
+    title: 'Spesialis Industri Interior',
+    description: 'Berpengalaman 3+ tahun menangani interior custom, furniture, & home living.',
+  },
+  {
+    index: '02',
+    title: 'Visual & Sinematografi',
+    description: 'Fondasi kuat di videografi, pencahayaan komersial, dan Adobe Creative Suite.',
+  },
+  {
+    index: '03',
+    title: 'Pendidikan Terarah',
+    description: 'D3 Digital Marketing (LP3I) & Multimedia Audio-Visual (SMKN 7 Garut).',
+  },
+  {
+    index: '04',
+    title: 'Sertifikasi BNSP & MarkPlus',
+    description: 'Tersertifikasi resmi standar nasional BNSP, MarkPlus Institute, dan kejuaraan karya.',
+  },
+];
 
 export default function AboutSection() {
   return (
-    <section id="tentang" className="py-24 relative border-t border-zinc-900 bg-black">
-      {/* Subtle ambient lighting */}
-      <div className="absolute top-1/3 left-10 w-96 h-96 bg-red-950/10 rounded-full blur-[140px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-3">
-              <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
-              <span>Tentang Miftah Fauzi Saputra</span>
-            </div>
-            <h2 className="font-['Space_Grotesk'] text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
-              HERE&#39;S WHO I AM <br />
-              <span className="text-zinc-500 font-light">&amp; WHAT I DO.</span>
+    <section
+      id="tentang"
+      className="py-16 md:py-32 bg-gradient-to-b from-[#0A0A0A]/80 via-[#0E0E0E]/75 to-[#0A0A0A]/80 text-white"
+    >
+      <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-12 space-y-8 md:space-y-12">
+        {/* Centered Futuristic ALL CAPS Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6">
+          <MaskedHeading>
+            <h2 className="font-display font-normal uppercase text-[22px] md:text-[clamp(1.85rem,3.6vw,3rem)] tracking-[0.04em] md:tracking-[0.06em] leading-[1.18] md:leading-[1.12] text-white">
+              Tentang Saya
             </h2>
-          </div>
-          <p className="text-sm text-zinc-400 max-w-md font-normal leading-relaxed">
-            Menjembatani keindahan visual sinematik dengan akurasi analitik kampanye iklan digital modern untuk menghasilkan konversi dan pertumbuhan nyata.
-          </p>
+          </MaskedHeading>
+          <Reveal delay={0.1}>
+            <p className="text-[10px] md:text-sm text-[#A1A1AA] max-w-md leading-relaxed">
+              Menjembatani visual sinematik dengan analisis data kampanye digital untuk menghasilkan komunikasi merek dan pertumbuhan yang terukur.
+            </p>
+          </Reveal>
         </div>
 
-        {/* Narrative & Bio grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          
-          {/* Left Column: Portrait Photo & Quick Actions */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            {/* The Photo Showcase Card */}
-            <div className="p-3 sm:p-4 rounded-2xl bg-zinc-950 border border-zinc-800 relative group shadow-2xl overflow-hidden">
-              
-              {/* Sleek red corner accent */}
-              <div className="absolute top-0 right-0 w-20 h-20 border-t-2 border-r-2 border-red-600 rounded-tr-2xl pointer-events-none z-20" />
-              <div className="absolute bottom-0 left-0 w-16 h-16 border-b-2 border-l-2 border-zinc-800 rounded-bl-2xl pointer-events-none z-20" />
+        {/* 3-Zone Split Card Showcase: Left Pillars / Center Monochrome Portrait / Right Narrative & Actions */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-6 items-stretch">
+          {/* Left Column: Short Info & Pillars List */}
+          <Reveal className="lg:col-span-4 mono-card p-4 md:p-7 flex flex-col justify-between">
+            <div>
+              <h3 className="font-display text-[11px] md:text-xs font-medium uppercase tracking-[0.12em] text-[#A1A1AA] pb-4 border-b border-white/[0.08]">
+                Filosofi &amp; Pendekatan Kerja
+              </h3>
 
-              {/* Portrait Frame - Optimized for mobile and desktop viewports so portrait is not cropped */}
-              <div className="relative aspect-[3/4] sm:aspect-[4/5] w-full rounded-xl overflow-hidden bg-zinc-900 shadow-inner">
-                <img
-                  src={PERSONAL_INFO.avatar}
-                  alt="Foto Profil Miftah Fauzi Saputra (Miftah Fauzi) - Digital Marketing & Advertising Specialist"
-                  className="w-full h-full object-cover object-[center_30%] sm:object-[center_28%] filter contrast-[1.02] transition-transform duration-700 group-hover:scale-105"
-                  loading="lazy"
-                />
-
-                {/* Refined gradient vignette: subtle bottom fade so the subject is clearly visible */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 via-35% to-transparent pointer-events-none" />
-
-                {/* Top Badge: Availability */}
-                <div className="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 z-10">
-                  <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-zinc-700/70 text-white text-[11px] sm:text-xs font-medium shadow-lg">
-                    <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-red-600 animate-pulse" />
-                    <span>Open for Projects</span>
-                  </div>
-                </div>
-
-                {/* Bottom Overlay Card: Compact and refined on mobile to avoid covering the portrait */}
-                <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3.5 sm:left-3.5 sm:right-3.5 z-10">
-                  <div className="p-2.5 sm:p-4 rounded-xl bg-black/75 backdrop-blur-md border border-zinc-800/80 text-white shadow-xl">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-['Space_Grotesk'] text-base sm:text-lg font-bold text-white tracking-tight">
-                        {PERSONAL_INFO.name}
-                      </h3>
-                      <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 sm:px-2 rounded bg-red-600/20 text-red-400 border border-red-500/30 shrink-0">
-                        VERIFIED
+              <div className="divide-y divide-white/[0.07]">
+                {PILLARS.map((pillar) => (
+                  <div key={pillar.index} className="py-3 md:py-4 last:pb-0 space-y-1">
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="font-mono text-[10px] md:text-[11px] text-[#71717A] tabular-nums">
+                        {pillar.index}
                       </span>
+                      <h4 className="text-[13px] md:text-sm font-medium text-white">
+                        {pillar.title}
+                      </h4>
                     </div>
-                    <p className="text-[11px] sm:text-xs text-zinc-300 font-medium mt-0.5">
-                      Digital Advertising &amp; Marketing Specialist
+                    <p className="text-[10px] md:text-xs text-[#A1A1AA] leading-relaxed pl-6">
+                      {pillar.description}
                     </p>
-
-                    <div className="mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-zinc-800/70 flex flex-wrap items-center gap-1.5">
-                      <span className="text-[10px] sm:text-[11px] font-medium px-2 py-0.5 rounded bg-zinc-900/90 text-zinc-300 border border-zinc-700/60">
-                        3+ Thn Exp
-                      </span>
-                      <span className="text-[10px] sm:text-[11px] font-medium px-2 py-0.5 rounded bg-zinc-900/90 text-zinc-300 border border-zinc-700/60">
-                        Interior &amp; Retail
-                      </span>
-                    </div>
                   </div>
-                </div>
+                ))}
               </div>
+            </div>
 
-              {/* Action buttons under photo */}
-              <div className="mt-4 pt-3 border-t border-zinc-800/80 grid grid-cols-2 gap-2.5">
+            <div className="pt-4 mt-4 md:pt-5 md:mt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-[10px] md:text-xs text-[#A1A1AA]">
+              <span>Garut / Bandung, Jawa Barat</span>
+              <span className="font-mono text-[10px] md:text-[11px] text-[#71717A] tabular-nums">LP3I Tasikmalaya</span>
+            </div>
+          </Reveal>
+
+          {/* Center Column: High-Contrast Monochrome Portrait Card */}
+          <Reveal delay={0.08} className="lg:col-span-4 flex flex-col">
+            <TiltCard3D maxTilt={6}>
+              <figure className="mono-card p-2.5 md:p-3 flex-1 h-full flex flex-col overflow-hidden group">
+                <div className="relative aspect-[3/4] lg:aspect-auto lg:flex-1 min-h-[280px] md:min-h-[340px] w-full rounded-xl overflow-hidden bg-[#0A0A0A]">
+                  <img
+                    src="/assets/aistudio/pas_foto_2e000cfb.jpeg"
+                    alt="Foto Profil Miftah Fauzi Saputra (Miftah Fauzi) - Digital Marketing & Advertising Specialist"
+                    className="w-full h-full object-cover object-[center_28%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+
+                <figcaption className="px-2 pt-4 pb-1 space-y-1 text-center">
+                  <p className="font-display text-[10px] md:text-xs font-medium uppercase tracking-[0.06em] text-white">
+                    {PERSONAL_INFO.name}
+                  </p>
+                  <p className="text-[10px] md:text-xs text-[#A1A1AA] leading-relaxed">
+                    Digital Advertising &amp; Marketing Specialist · 3+ Thn Exp · Interior &amp; Retail
+                  </p>
+                </figcaption>
+              </figure>
+            </TiltCard3D>
+          </Reveal>
+
+          {/* Right Column: Narrative Block & Minimal Action Buttons */}
+          <Reveal delay={0.14} className="lg:col-span-4 mono-card p-4 md:p-7 flex flex-col justify-between gap-5 md:gap-6">
+            <div className="space-y-3 md:space-y-4">
+              <h3 className="font-display font-normal uppercase text-[15px] md:text-xl tracking-[0.04em] md:tracking-[0.05em] leading-[1.3] text-white">
+                Dedikasi pada Performa Iklan &amp; Pertumbuhan Bisnis
+              </h3>
+
+              <p className="text-[10px] md:text-sm text-[#A1A1AA] leading-relaxed md:leading-[1.7]">
+                {PERSONAL_INFO.bioFull}
+              </p>
+
+              <div className="pt-3 md:pt-4 border-t border-white/[0.08] space-y-1">
+                <p className="text-[10px] md:text-xs font-medium text-white">
+                  Interiorlab — Digital Marketing
+                </p>
+                <p className="text-[10px] md:text-xs text-[#A1A1AA] leading-relaxed">
+                  Strategi iklan berbayar, produksi kreatif &amp; optimasi konversi
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1 md:pt-2">
+              <Magnetic strength={0.2} className="w-full sm:w-auto">
                 <a
                   href={PERSONAL_INFO.cvUrl}
                   download={PERSONAL_INFO.cvFilename}
@@ -110,167 +147,64 @@ export default function AboutSection() {
                   }}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold tracking-wide transition-colors shadow-lg shadow-red-950/40 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#E4E4E7] text-[#0A0A0A] text-[10px] md:text-[11px] font-medium uppercase tracking-[0.08em] px-4 py-3 md:py-2.5 rounded-lg transition-colors duration-200 cursor-pointer w-full sm:w-auto"
                   title="Unduh file CV Miftah Fauzi Saputra (PDF)"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Unduh CV (PDF)</span>
                 </a>
+              </Magnetic>
 
+              <Magnetic strength={0.2} className="w-full sm:w-auto">
                 <a
                   href={PERSONAL_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 hover:text-white text-xs font-semibold tracking-wide transition-colors"
+                  className="group inline-flex items-center justify-center gap-1.5 border border-white/20 hover:bg-white hover:text-[#0A0A0A] text-white text-[10px] md:text-[11px] font-medium uppercase tracking-[0.08em] px-4 py-3 md:py-2.5 rounded-lg transition-colors duration-200 w-full sm:w-auto"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Konsultasi WA</span>
+                  <span>Hubungi Saya</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
-              </div>
-
-              {/* Location and Education subtitle */}
-              <div className="mt-3 px-1 flex items-center justify-between text-xs text-zinc-400">
-                <div className="flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-red-500 shrink-0" />
-                  <span>Garut / Bandung, Jawa Barat</span>
-                </div>
-                <span className="text-zinc-500 font-mono text-[11px]">LP3I Tasikmalaya</span>
-              </div>
+              </Magnetic>
             </div>
-
-            {/* Quick credentials snippet */}
-            <div className="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Status Profesional</p>
-                  <p className="text-sm font-bold text-white mt-0.5">Interiorlab &amp; Konsultan Lepas</p>
-                </div>
-                <div className="flex items-center gap-1.5 text-xs text-zinc-300 font-semibold px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800">
-                  <CheckCircle2 className="w-4 h-4 text-red-500" />
-                  <span>Terverifikasi</span>
-                </div>
-              </div>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                Berfokus pada strategi kampanye iklan berbayar terukur, creative production berkualitas tinggi, dan optimasi konversi penjualan bisnis interior &amp; retail.
-              </p>
-            </div>
-
-          </div>
-
-          {/* Right Column: Narrative Story, Pillars, and Skills */}
-          <div className="lg:col-span-7 space-y-6">
-            
-            {/* Main Story Narrative */}
-            <div className="p-8 rounded-2xl bg-zinc-950 border border-zinc-800 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-36 h-36 bg-red-950/15 rounded-bl-full pointer-events-none" />
-              
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-500 mb-2">
-                <TrendingUp className="w-4 h-4" />
-                <span>Filosofi &amp; Pendekatan Kerja</span>
-              </div>
-
-              <h3 className="font-['Space_Grotesk'] text-xl sm:text-2xl font-bold text-white mb-4">
-                Dedikasi pada Performa Iklan &amp; Pertumbuhan Bisnis
-              </h3>
-              
-              <p className="text-zinc-300 leading-relaxed text-base mb-6">
-                {PERSONAL_INFO.bioFull}
-              </p>
-
-              {/* 4 Pillars Grid */}
-              <div className="pt-6 border-t border-zinc-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex items-start gap-3 p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
-                  <div className="p-2 rounded bg-zinc-900 text-red-500 border border-zinc-800 shrink-0 mt-0.5">
-                    <Briefcase className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-semibold text-white">Spesialis Industri Interior</h4>
-                    <p className="text-xs text-zinc-400 mt-0.5">Berpengalaman 3+ tahun menangani interior custom, furniture, &amp; home living.</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
-                  <div className="p-2 rounded bg-zinc-900 text-red-500 border border-zinc-800 shrink-0 mt-0.5">
-                    <Video className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-semibold text-white">Visual &amp; Sinematografi</h4>
-                    <p className="text-xs text-zinc-400 mt-0.5">Fondasi kuat di videografi, pencahayaan komersial, dan Adobe Creative Suite.</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
-                  <div className="p-2 rounded bg-zinc-900 text-red-500 border border-zinc-800 shrink-0 mt-0.5">
-                    <GraduationCap className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-semibold text-white">Pendidikan Terarah</h4>
-                    <p className="text-xs text-zinc-400 mt-0.5">D3 Digital Marketing (LP3I) &amp; Multimedia Audio-Visual (SMKN 7 Garut).</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
-                  <div className="p-2 rounded bg-zinc-900 text-red-500 border border-zinc-800 shrink-0 mt-0.5">
-                    <Award className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-semibold text-white">Sertifikasi BNSP &amp; MarkPlus</h4>
-                    <p className="text-xs text-zinc-400 mt-0.5">Tersertifikasi resmi standar nasional BNSP, MarkPlus Institute, dan kejuaraan karya.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Quote banner */}
-            <div className="p-6 rounded-xl bg-zinc-950 border-l-4 border-l-red-600 border-y border-r border-zinc-800">
-              <p className="text-sm sm:text-base italic text-zinc-200">
-                &ldquo;Iklan terbaik bukan hanya yang menarik mata, melainkan yang sanggup menggerakkan audiens untuk mengambil keputusan dan menghasilkan return on investment yang nyata.&rdquo;
-              </p>
-              <p className="text-xs uppercase tracking-wider text-zinc-400 mt-2 font-semibold">
-                — Miftah Fauzi Saputra
-              </p>
-            </div>
-
-            {/* Skills & Toolsets Matrix */}
-            <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800">
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-red-500" />
-                  <h3 className="font-['Space_Grotesk'] text-lg font-bold text-white">
-                    Keahlian &amp; Penguasaan Alat
-                  </h3>
-                </div>
-                <div className="flex items-center gap-1.5 text-xs text-zinc-400 font-medium">
-                  <ShieldCheck className="w-3.5 h-3.5 text-red-500" />
-                  <span>Standard Industri</span>
-                </div>
-              </div>
-
-              <div className="space-y-5">
-                {SKILLS_CATEGORIES.map((cat, i) => (
-                  <div key={i} className="pb-4 border-b border-zinc-900 last:border-b-0 last:pb-0">
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2.5">
-                      {cat.category}
-                    </h4>
-                    <div className="flex flex-wrap gap-1.5">
-                      {cat.items.map((item, idx) => (
-                        <span
-                          key={idx}
-                          className="text-xs font-medium px-2.5 py-1 rounded bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-600/50 hover:text-white transition-colors"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-          </div>
-
+          </Reveal>
         </div>
 
+        {/* Sleek Monochrome Blockquote Card */}
+        <ScrollFlatten3D>
+          <blockquote className="mono-card p-5 md:p-12 text-center">
+            <p className="font-display font-light text-[10px] md:text-[clamp(1.1rem,2.2vw,1.6rem)] leading-relaxed md:leading-[1.5] text-white tracking-[0.01em] max-w-3xl mx-auto">
+              &ldquo;Iklan terbaik bukan hanya yang menarik mata, melainkan yang sanggup menggerakkan audiens untuk mengambil keputusan dan menghasilkan return on investment yang nyata.&rdquo;
+            </p>
+            <footer className="mt-4 md:mt-5 font-display text-[10px] md:text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
+              Miftah Fauzi Saputra
+            </footer>
+          </blockquote>
+        </ScrollFlatten3D>
+
+        {/* Skills & Toolsets — Monochrome Dark Card Grid */}
+        <div className="space-y-4 md:space-y-6 pt-2 md:pt-4">
+          <MaskedHeading>
+            <h3 className="font-display font-normal uppercase text-[16px] md:text-2xl tracking-[0.05em] md:tracking-[0.06em] text-white">
+              Keahlian &amp; Penguasaan Alat
+            </h3>
+          </MaskedHeading>
+
+          <StaggerList className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5">
+            {SKILLS_CATEGORIES.map((cat, i) => (
+              <StaggerItem key={i}>
+                <div className="mono-card p-4 md:p-6 h-full space-y-2 md:space-y-3 hover:-translate-y-0.5">
+                  <h4 className="font-display text-[11px] md:text-xs uppercase tracking-[0.1em] text-white font-medium">
+                    {cat.category}
+                  </h4>
+                  <p className="text-[10px] md:text-xs text-[#A1A1AA] leading-relaxed">
+                    {cat.items.join('  ·  ')}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerList>
+        </div>
       </div>
     </section>
   );

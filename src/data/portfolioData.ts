@@ -90,13 +90,13 @@ export interface Education {
 export const PERSONAL_INFO = {
   name: 'Miftah Fauzi Saputra',
   title: 'Digital Advertising & Creative Marketing Specialist',
-  tagline: 'Empowering brands through data-driven digital advertising & cinematic creative storytelling.',
-  bioShort: 'Spesialis Digital Advertising & E-Commerce Marketing dengan pengalaman 3+ tahun di industri interior.',
-  bioFull: 'Saya adalah seorang digital marketer yang sudah berpengalaman lebih dari 3 tahun di industri interior. Saya lulusan LP3I Tasikmalaya dengan program studi Digital Marketing. Sebagai spesialis digital advertising dan pemasaran e-commerce, saya mahir mengelola kampanye iklan di berbagai platform seperti Meta Ads, TikTok, Shopee, dan Tokopedia secara efektif. Didukung oleh minat besar dalam bidang videografi dan fotografi, saya konsisten menggabungkan kreativitas visual dengan strategi pemasaran yang terarah untuk menghasilkan solusi bisnis yang inovatif dan berorientasi pada hasil.',
+  tagline: 'Combining data-driven digital advertising with visual storytelling across campaigns and creative production.',
+  bioShort: 'Digital Advertising & E-Commerce Marketing Specialist dengan pengalaman 3+ tahun di industri interior.',
+  bioFull: 'Saya adalah seorang digital marketer dengan pengalaman lebih dari 3 tahun di industri interior. Saya lulusan LP3I Tasikmalaya program studi Digital Marketing. Dalam perjalanan karier saya, saya terbiasa mengelola kampanye iklan digital di berbagai platform seperti Meta Ads, TikTok, dan marketplace secara terarah. Didukung oleh minat besar di bidang videografi dan fotografi, saya senang menggabungkan kreativitas visual dengan analisis data untuk mendukung pertumbuhan pemasaran yang terukur.',
   avatar: '/assets/aistudio/Gemini_Generated_Image_us15hrus15hrus15_6ec6b7ad.jpg',
   phone: '+6285523831120',
   phoneDisplay: '+6285-5238-31120',
-  whatsappUrl: 'https://wa.me/6285523831120?text=Halo%20Miftah,%20saya%20tertarik%20berkolaborasi%20untuk%20layanan%20Digital%20Advertising%20&%20Marketing.',
+  whatsappUrl: 'https://wa.me/6285523831120?text=Halo%20Miftah,%20saya%20ingin%20berdiskusi%20lebih%20lanjut%20mengenai%20profil%20dan%20pengalaman%20Anda%20di%20bidang%20Digital%20Marketing.',
   email: 'miftahfauzisaputra@gmail.com',
   address: 'Kp. Cibangkerong Rt 03 / Rw 02 Des. Mekarmulya, Kec. Malangbong, Kab. Garut 44133',
   cvUrl: '/assets/aistudio/CV_MIFTAH_FAUJI_SAPUTRA_2026_a3495c6a.pdf',
@@ -120,8 +120,8 @@ export const SERVICES = [
     id: 'digital-ads',
     number: '01',
     title: 'Digital Advertising & Media Buying',
-    headline: 'Kampanye iklan berkinerja tinggi dengan Conversion Funnel Optimization dan konversi terukur.',
-    description: 'Perancangan, eksekusi, dan optimasi iklan digital omnichannel untuk brand interior, retail, dan UMKM berkembang.',
+    headline: 'Pengelolaan kampanye iklan digital yang berfokus pada optimasi funnel dan konversi terukur.',
+    description: 'Saya terbiasa merancang, menjalankan, dan mengoptimalkan kampanye iklan berbayar di berbagai platform untuk industri interior dan retail.',
     capabilities: [
       'Meta Ads (Facebook & Instagram)',
       'TikTok Ads & Spark Ads',
@@ -135,8 +135,8 @@ export const SERVICES = [
     id: 'creative-production',
     number: '02',
     title: 'Creative Production & Videography',
-    headline: 'Produksi visual sinematik yang memikat audiens dan menaikkan nilai brand.',
-    description: 'Menggabungkan keahlian sinematografi dan videografi untuk menciptakan video komersial, reels pendek, dan materi visual iklan.',
+    headline: 'Produksi visual sinematik untuk mendukung komunikasi merek dan materi kampanye.',
+    description: 'Saya menggabungkan keterampilan sinematografi, videografi, dan fotografi dalam menghasilkan video pendek, dokumentasi proyek, serta materi kreatif digital.',
     capabilities: [
       'Film Pendek & Commercial Video Production',
       'Camera Direction & Cinematic Lighting',
@@ -150,30 +150,30 @@ export const SERVICES = [
     id: 'ecommerce-interior',
     number: '03',
     title: 'E-Commerce & Interior Growth',
-    headline: 'Strategi pemasaran industri interior dan optimalisasi marketplace.',
-    description: 'Pengalaman spesifik dalam memimpin pemasaran digital industri interior furniture, custom kitchen set, dan produk home living.',
+    headline: 'Pengalaman memasarkan produk industri interior dan mengelola ekosistem marketplace.',
+    description: 'Fokus pengalaman saya berada di pemasaran digital untuk produk interior, furniture, custom kitchen set, dan kebutuhan home living.',
     capabilities: [
       'Manajemen Toko Shopee & Tokopedia',
       'Lead Generation Proyek Interior',
       'Katalog Produk Digital & Merchandising',
-      'Customer Funneling WhatsApp Sales',
+      'Alur Konversi Pesan WhatsApp',
       'Promosi Musiman & Flash Sale Campaigns',
-      'Strategi Penawaran & Konsultasi Interior'
+      'Strategi Komunikasi Produk Interior'
     ]
   },
   {
     id: 'analytics-strategy',
     number: '04',
     title: 'Brand Strategy & Analytics',
-    headline: 'Keputusan pemasaran berbasis metrik data riil, bukan sekadar intuisi.',
-    description: 'Monitoring menyeluruh terhadap Conversion Funnel Optimization, cost per acquisition (CPA), dan pertumbuhan audiens loyal.',
+    headline: 'Pendekatan pemasaran berbasis evaluasi data dan performa kampanye secara berkala.',
+    description: 'Saya memantau Conversion Funnel Optimization, efisiensi biaya per akuisisi (CPA), serta perkembangan interaksi audiens organik.',
     capabilities: [
       'Audit Kampanye & Funnel Performance',
       'Lead Generation Strategy & Analisis CPA',
       'Desain Identitas Visual (Photoshop, Canva)',
-      'Copywriting Iklan Hipnotik & Call-to-Action',
-      'Laporan Berkala & Rekomendasi Scale-up',
-      'Konsultasi Pertumbuhan Brand Digital'
+      'Penulisan Copywriting Iklan & Call-to-Action',
+      'Evaluasi & Pelaporan Performa Berkala',
+      'Pengembangan Strategi Konten Digital'
     ]
   }
 ];
@@ -187,7 +187,7 @@ export const PROJECTS: Project[] = [
     client: 'Interiorlab — Puri Kembangan, Jakarta Barat',
     year: '2026',
     image: 'https://static.wixstatic.com/media/e38e42_b1126c948fbb4c2b9116b1cb028ff637~mv2.png',
-    description: 'Bukti pengelolaan akun Instagram resmi @interiorlab.creative. Bertanggung jawab atas tata letak feed grid interior premium, kurasi visual arsitektural, highlight kategori proyek hunian mewah, dan interaksi konsultasi calon klien.',
+    description: 'Bukti pengelolaan akun Instagram resmi @interiorlab.creative. Bertanggung jawab atas tata letak feed grid interior premium, kurasi visual arsitektural, highlight kategori proyek hunian mewah, serta membangun interaksi dengan audiens.',
     metrics: 'Official Managed Account · Curated Luxury Grid · Lead Conversion',
     deliverables: ['Aesthetic Grid Planning', 'Visual Guidelines & Typography', 'Highlight Story Architecture', 'Creative Content Scheduling']
   },
@@ -316,9 +316,9 @@ export const EXPERIENCES: Experience[] = [
     type: 'Full-time / In-house Specialist',
     highlights: [
       'Memimpin perancangan dan implementasi kampanye periklanan digital omnichannel untuk brand interior premium.',
-      'Mengoptimalkan Meta Ads dan TikTok Ads terfokus pada akuisisi lead klien residensial high-end dan komersial.',
-      'Mengembangkan strategi digital content & storytelling spesifik industri interior (showcase transformasi ruangan before-after dan edukasi material custom) untuk membangun brand awareness serta kepercayaan calon klien.',
-      'Mengoptimalkan digital marketing funnel dari periklanan media sosial menuju saluran konsultasi desain, guna meningkatkan konversi prospek menjadi booking survei lokasi proyek interior.'
+      'Mengoptimalkan Meta Ads dan TikTok Ads yang berfokus pada perolehan lead residensial dan komersial.',
+      'Mengembangkan strategi digital content & storytelling spesifik industri interior (showcase transformasi ruangan before-after dan edukasi material custom) untuk membangun brand awareness serta kepercayaan audiens.',
+      'Mengoptimalkan digital marketing funnel dari periklanan media sosial menuju saluran komunikasi desain, guna meningkatkan konversi prospek menjadi jadwal survei lokasi proyek interior.'
     ]
   },
   {
@@ -366,8 +366,8 @@ export const EXPERIENCES: Experience[] = [
     location: 'Malangbong, Garut',
     type: 'Freelance',
     highlights: [
-      'Menyediakan layanan jasa video editing, fotografi komersial, dan perancangan materi promosi untuk pelaku UMKM lokal.',
-      'Membantu klien membangun kehadiran digital di media sosial Instagram dan Facebook.'
+      'Mengerjakan proyek video editing, fotografi komersial, dan perancangan materi promosi untuk pelaku UMKM lokal.',
+      'Membantu pengelolaan kehadiran digital di media sosial Instagram dan Facebook.'
     ]
   }
 ];

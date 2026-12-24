@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import Navbar from './components/Navbar';
+import AmbientBackdrop from './components/AmbientBackdrop';
 import Hero from './components/Hero';
 import MarqueeTicker from './components/MarqueeTicker';
 import AboutSection from './components/AboutSection';
@@ -35,66 +37,73 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-[#f4f4f5] selection:bg-red-600 selection:text-white font-sans">
-      {/* Top Fixed Header */}
-      <Navbar onOpenCvModal={() => setIsCvModalOpen(true)} />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#0A0A0A] text-[#FFFFFF] selection:bg-white selection:text-[#0A0A0A] font-sans">
+        {/* Global Ambient Parallax Grid, Beams & Card Spotlight Controller */}
+        <AmbientBackdrop />
 
-      {/* Main Content Sections */}
-      <main>
-        {/* Hero Section */}
-        <Hero onWatchFilm={handleWatchFilm} />
+        {/* Top Fixed Header */}
+        <Navbar onOpenCvModal={() => setIsCvModalOpen(true)} />
 
-        {/* Marquee Banner 1 */}
-        <MarqueeTicker />
+        {/* Main Content Sections */}
+        <main className="relative z-10">
+          {/* Hero Section */}
+          <Hero onWatchFilm={handleWatchFilm} />
 
-        {/* About Section & Philosophy */}
-        <AboutSection />
+          {/* Marquee Banner 1 */}
+          <MarqueeTicker />
 
-        {/* Services & Capabilities Matrix */}
-        <ServicesSection />
+          {/* About Section & Philosophy */}
+          <AboutSection />
 
-        {/* Marquee Banner 2 (Reverse kinetic motion) */}
-        <MarqueeTicker reverse className="bg-black" />
+          {/* Services & Capabilities Matrix */}
+          <ServicesSection />
 
-        {/* Experience & Education Timelines */}
-        <ResumeSection onOpenCvModal={() => setIsCvModalOpen(true)} />
+          {/* Marquee Banner 2 (Reverse kinetic motion) */}
+          <MarqueeTicker reverse />
 
-        {/* Certificates & Accreditations Showcase */}
-        <CertificatesSection onSelectCertificate={(cert) => setSelectedCertificate(cert)} />
+          {/* Experience & Education Timelines */}
+          <ResumeSection onOpenCvModal={() => setIsCvModalOpen(true)} />
 
-        {/* Portofolio Karya & Dokumentasi Resmi */}
-        <PortfolioSection
-          onSelectProject={handleSelectProject}
-          onOpenPhotoFolder={() => setIsPhotoFolderOpen(true)}
+          {/* Certificates & Accreditations Showcase */}
+          <CertificatesSection onSelectCertificate={(cert) => setSelectedCertificate(cert)} />
+
+          {/* Portofolio Karya & Dokumentasi Resmi */}
+          <PortfolioSection
+            onSelectProject={handleSelectProject}
+            onOpenPhotoFolder={() => setIsPhotoFolderOpen(true)}
+          />
+
+          {/* Contact & Inquiry Section */}
+          <ContactSection />
+        </main>
+
+        {/* Footer */}
+        <div className="relative z-10">
+          <Footer />
+        </div>
+
+        {/* Interactive Modals */}
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
         />
 
-        {/* Contact & Inquiry Section */}
-        <ContactSection />
-      </main>
+        <PhotoFolderModal
+          isOpen={isPhotoFolderOpen}
+          onClose={() => setIsPhotoFolderOpen(false)}
+        />
 
-      {/* Agency Footer */}
-      <Footer />
+        <CertificateModal
+          certificate={selectedCertificate}
+          onClose={() => setSelectedCertificate(null)}
+        />
 
-      {/* Interactive Modals */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
-
-      <PhotoFolderModal
-        isOpen={isPhotoFolderOpen}
-        onClose={() => setIsPhotoFolderOpen(false)}
-      />
-
-      <CertificateModal
-        certificate={selectedCertificate}
-        onClose={() => setSelectedCertificate(null)}
-      />
-
-      <CvModal
-        isOpen={isCvModalOpen}
-        onClose={() => setIsCvModalOpen(false)}
-      />
-    </div>
+        <CvModal
+          isOpen={isCvModalOpen}
+          onClose={() => setIsCvModalOpen(false)}
+        />
+      </div>
+    </MotionConfig>
   );
 }
