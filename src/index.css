@@ -100,6 +100,28 @@
   border-color: rgba(255, 255, 255, 0.2);
 }
 
+/* Mobile-only (<768px): keep cards steady during touch scroll & horizontal carousel swipe */
+@media (max-width: 767px) {
+  .mono-card {
+    transition: none;
+  }
+
+  .mono-card::before,
+  .mono-card::after {
+    display: none;
+  }
+
+  .mono-card:hover {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .services-mobile-slider {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+  }
+}
+
 /* Subtle architectural grid background */
 .ambient-grid {
   background-image:
